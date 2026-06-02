@@ -19,7 +19,7 @@ export async function renderCard(canvasEl: HTMLCanvasElement, player: Player, si
   });
 
   canvas.clear();
-  const color = rarityColor[player.rarity];
+  const color = rarityColor[(player.rarity || "Золото") as Rarity];
 
   canvas.add(
     new Rect({

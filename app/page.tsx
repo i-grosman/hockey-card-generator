@@ -9,29 +9,29 @@ import { Button } from "@/components/ui/button";
 import { exportNodeToPng } from "@/lib/export-png";
 
 const defaultPlayer: Player = {
-  rarity: "Золото",
-  firstName: "Имя",
-  lastName: "Фамилия",
-  team: "Команда",
-  birthDate: "1990-01-01",
-  number: 99,
-  height: 190,
-  weight: 90,
-  hand: "Левый хват",
-  role: "Вратарь",
+  rarity: "",
+  firstName: "",
+  lastName: "",
+  team: "",
+  birthDate: "",
+  number: 0,
+  height: 0,
+  weight: 0,
+  hand: "",
+  role: "",
   seasons: [
     {
-      team: "Команда",
-      season: "2024-2025",
-      league: "Лига",
-      games: 99,
-      conceded: 99,
-      reliability: 0,
-      goals: 0,
-      assists: 0,
-      points: 99,
-      regularPlace: "1",
-      playoffPlace: "2"
+      team: "",
+      season: "",
+      league: "",
+      games: 0,
+      conceded: undefined,
+      reliability: undefined,
+      goals: undefined,
+      assists: undefined,
+      points: undefined,
+      regularPlace: "",
+      playoffPlace: ""
     }
   ],
   frontPhoto: "",
@@ -68,9 +68,9 @@ export default function HomePage() {
 
   return (
     <main className="mx-auto max-w-[1700px] p-4 md:p-8">
-      <div className="mb-5 rounded-xl border border-[#d0a53b]/40 bg-[#0d0f14] p-5">
-        <h1 className="font-bebas text-3xl tracking-wide text-[#f0d07b] md:text-4xl">КАРТОЧКА ХОККЕИСТА</h1>
-        <p className="mt-1 text-zinc-300">Создайте свою уникальную карточку</p>
+      <div className="mb-5 rounded-xl border border-slate-200 bg-white p-5">
+        <h1 className="font-bebas text-3xl tracking-wide text-slate-900 md:text-4xl">КАРТОЧКА ХОККЕИСТА</h1>
+        <p className="mt-1 text-slate-500">Создайте свою уникальную карточку</p>
       </div>
 
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">

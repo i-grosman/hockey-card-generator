@@ -28,14 +28,14 @@ const rarityAccent = {
   }
 } as const;
 
-const medalByPlace = { "1": "🥇", "2": "🥈", "3": "🥉", "-": "" } as const;
-const cupByPlace = { "1": "🏆", "2": "🏆", "3": "🏆", "-": "" } as const;
+const medalByPlace = { "": "", "1": "🥇", "2": "🥈", "3": "🥉", "-": "" } as const;
+const cupByPlace = { "": "", "1": "🏆", "2": "🏆", "3": "🏆", "-": "" } as const;
 const toStat = (value: number | undefined, fallback = "0") => (value === undefined ? fallback : String(value));
-const cupColorByPlace = { "1": "text-yellow-400", "2": "text-zinc-300", "3": "text-amber-600", "-": "text-zinc-500" } as const;
+const cupColorByPlace = { "": "text-zinc-500", "1": "text-yellow-400", "2": "text-zinc-300", "3": "text-amber-600", "-": "text-zinc-500" } as const;
 
 export function CardPreview({ player, frontRef, backRef }: Props) {
   const isGoalie = player.role === "Вратарь";
-  const accent = rarityAccent[player.rarity];
+  const accent = rarityAccent[(player.rarity || "Золото") as keyof typeof rarityAccent];
   const showGoalieGoals = player.seasons.some((season) => season.goals !== undefined);
   const showGoalieAssists = player.seasons.some((season) => season.assists !== undefined);
   const showGoaliePoints = player.seasons.some((season) => season.points !== undefined);
@@ -66,7 +66,7 @@ export function CardPreview({ player, frontRef, backRef }: Props) {
       <CardContent>
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
           <div ref={frontRef} className={`mx-auto overflow-hidden rounded-[28px] border-2 ${accent.border} ${accent.glow} bg-[#0b0c10] p-[6px]`} style={{ width: CARD_WIDTH_PX, height: CARD_HEIGHT_PX }}>
-            <div className="relative h-full rounded-[22px] border border-[#efc968] p-3 text-white" style={{ background: "linear-gradient(160deg,#121418 0%,#090b10 58%,#0f0f0f 100%)" }}>
+            <div className="relative grid h-full grid-rows-[auto_auto_auto_auto_auto_auto] gap-1 rounded-[22px] border border-[#efc968] p-3 text-white" style={{ background: "linear-gradient(160deg,#121418 0%,#090b10 58%,#0f0f0f 100%)" }}>
               <div className="pointer-events-none absolute inset-0 rounded-[22px] opacity-35" style={{ backgroundImage: "repeating-linear-gradient(140deg, rgba(214,169,71,0.26) 0 2px, transparent 2px 22px)" }} />
               <div className="relative z-10 mb-1 flex justify-end">
                 <div className="text-right">
@@ -74,7 +74,7 @@ export function CardPreview({ player, frontRef, backRef }: Props) {
                   <p className="font-bebas mt-0 text-[12px] uppercase leading-none tracking-wide text-[#e2c889]">{player.role}</p>
                 </div>
               </div>
-              <div className="relative z-10 mb-2 w-full rounded-[16px] border border-[#c89e3d]/70 bg-black/45 p-[3px]">
+              <div className="relative z-10 w-full rounded-[16px] border border-[#c89e3d]/70 bg-black/45 p-[3px]">
                 <div className="w-full overflow-hidden rounded-[12px]" style={{ aspectRatio: `${FRONT_PHOTO_ASPECT}` }}>
                   {player.frontPhoto ? (
                     <img src={player.frontPhoto} alt="Лицевое фото" className="h-full w-full scale-[1.04] object-cover object-top" />
@@ -88,17 +88,17 @@ export function CardPreview({ player, frontRef, backRef }: Props) {
                 <p className="font-bebas text-[27px] uppercase leading-[0.95] text-[#f6e1a0]">{player.lastName}</p>
                 <p className="font-bebas text-[10px] uppercase tracking-wide text-[#d8c89a]">{player.team}</p>
               </div>
-              <div className="relative z-10 mt-1 grid grid-cols-4 gap-1 text-center">
+              <div className="relative z-10 grid grid-cols-4 gap-1 text-center">
                 <div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Игры</p><p className="font-bebas text-[23px] leading-none">{totalGames}</p></div>
                 {isGoalie ? (<><div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Надёжность</p><p className="font-bebas text-[23px] leading-none">{avgReliability}</p></div><div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Пропущено</p><p className="font-bebas text-[23px] leading-none">{totalConceded}</p></div><div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Очки</p><p className="font-bebas text-[23px] leading-none">{totalPoints}</p></div></>) : (<><div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Голы</p><p className="font-bebas text-[23px] leading-none">{totalGoals}</p></div><div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Передачи</p><p className="font-bebas text-[23px] leading-none">{totalAssists}</p></div><div><p className="font-bebas text-[9px] uppercase text-[#d5b669]">Очки</p><p className="font-bebas text-[23px] leading-none">{totalPoints}</p></div></>)}
               </div>
-              <div className="relative z-10 mt-1 grid grid-cols-4 rounded-[12px] border border-[#d0a53b] bg-[#090b0ff0] p-1 text-center">
+              <div className="relative z-10 grid grid-cols-4 rounded-[12px] border border-[#d0a53b] bg-[#090b0ff0] p-1 text-center">
                 <div className="border-r border-[#d0a53b]/40 px-1"><p className="font-bebas text-[7px] uppercase text-[#d5b669]">Дата рождения</p><p className="font-bebas text-[12px]">{player.birthDate || "-"}</p></div>
                 <div className="border-r border-[#d0a53b]/40 px-1"><p className="font-bebas text-[7px] uppercase text-[#d5b669]">Рост</p><p className="font-bebas text-[12px]">{player.height}</p></div>
                 <div className="border-r border-[#d0a53b]/40 px-1"><p className="font-bebas text-[7px] uppercase text-[#d5b669]">Вес</p><p className="font-bebas text-[12px]">{player.weight}</p></div>
                 <div className="px-1"><p className="font-bebas text-[7px] uppercase text-[#d5b669]">Хват</p><p className="font-bebas text-[12px]">{player.hand.replace(" хват", "")}</p></div>
               </div>
-              <div className="relative z-10 mx-auto mt-1 w-[82px] rounded-[10px] border border-[#d0a53b] bg-[#0a0d12] py-[1px] text-center">
+              <div className="relative z-10 mx-auto w-[82px] rounded-[10px] border border-[#d0a53b] bg-[#0a0d12] py-[1px] text-center">
                 <p className="font-bebas text-[15px] leading-none text-[#f6df9d]">№ {player.number}</p>
               </div>
             </div>

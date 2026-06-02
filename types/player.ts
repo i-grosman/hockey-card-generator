@@ -7,7 +7,7 @@ export type PlayerRole =
   | "Правый защитник"
   | "Вратарь";
 
-export type PlaceValue = "-" | "1" | "2" | "3";
+export type PlaceValue = "" | "-" | "1" | "2" | "3";
 
 export type Season = {
   team: string;
@@ -24,7 +24,7 @@ export type Season = {
 };
 
 export type Player = {
-  rarity: Rarity;
+  rarity: Rarity | "";
   firstName: string;
   lastName: string;
   team: string;
@@ -32,8 +32,8 @@ export type Player = {
   number: number;
   height: number;
   weight: number;
-  hand: "Левый хват" | "Правый хват";
-  role: PlayerRole;
+  hand: "Левый хват" | "Правый хват" | "";
+  role: PlayerRole | "";
   seasons: Season[];
   frontPhoto: string;
   backPhoto: string;

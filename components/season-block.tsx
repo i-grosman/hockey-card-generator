@@ -15,12 +15,12 @@ type Props = {
 };
 
 export function SeasonBlock({ index, register, onRemove, errors, isGoalie }: Props) {
-  const seasonErrors = errors.seasons?.[index];
+  const seasonErrors = Array.isArray(errors.seasons) ? errors.seasons[index] : undefined;
 
   return (
-    <div className="space-y-3 rounded-lg border border-[#d0a53b]/35 bg-[#0f1116] p-4">
+    <div className="space-y-3 rounded-lg border border-slate-200 bg-white p-4">
       <div className="flex items-center justify-between">
-        <h4 className="font-bebas text-xl tracking-wide text-[#f0d07b]">Сезон #{index + 1}</h4>
+        <h4 className="font-bebas text-xl tracking-wide text-slate-900">Сезон #{index + 1}</h4>
         <Button variant="ghost" size="icon" type="button" onClick={() => onRemove(index)}>
           <Trash2 className="h-4 w-4" />
         </Button>
@@ -66,7 +66,7 @@ export function SeasonBlock({ index, register, onRemove, errors, isGoalie }: Pro
       <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         <div>
           <Label>Место в регулярке</Label>
-          <select className="flex h-10 w-full rounded-md border border-[#d0a53b]/50 bg-[#0f1116] px-3 text-sm text-[#e6d39b]" {...register(`seasons.${index}.regularPlace`)}>
+          <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900" {...register(`seasons.${index}.regularPlace`)}>
             <option value="">Выберите место</option>
             <option value="-">-</option>
             <option value="1">1</option>
@@ -76,7 +76,7 @@ export function SeasonBlock({ index, register, onRemove, errors, isGoalie }: Pro
         </div>
         <div>
           <Label>Место в плей-офф</Label>
-          <select className="flex h-10 w-full rounded-md border border-[#d0a53b]/50 bg-[#0f1116] px-3 text-sm text-[#e6d39b]" {...register(`seasons.${index}.playoffPlace`)}>
+          <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900" {...register(`seasons.${index}.playoffPlace`)}>
             <option value="">Выберите место</option>
             <option value="-">-</option>
             <option value="1">1</option>

@@ -126,30 +126,30 @@ function toPlayer(values: FormValues): Player {
 }
 
 function toPlayerPreview(values: FormValues): Player {
-  const role = (values.role || "Центральный нападающий") as PlayerRole;
+  const role = values.role as PlayerRole | "";
   return {
-    rarity: (values.rarity || "Золото") as Rarity,
-    firstName: values.firstName || "Имя",
-    lastName: values.lastName || "Фамилия",
-    team: values.team || "Команда",
-    birthDate: values.birthDate || "1990-01-01",
-    number: Number(values.number || "99"),
-    height: Number(values.height || "190"),
-    weight: Number(values.weight || "90"),
-    hand: (values.hand || "Левый хват") as Player["hand"],
+    rarity: values.rarity as Rarity | "",
+    firstName: values.firstName,
+    lastName: values.lastName,
+    team: values.team,
+    birthDate: values.birthDate,
+    number: Number(values.number || "0"),
+    height: Number(values.height || "0"),
+    weight: Number(values.weight || "0"),
+    hand: values.hand as Player["hand"],
     role,
     seasons: values.seasons.map((season) => ({
-      team: season.team || "Команда",
-      season: season.season || "2024-2025",
-      league: season.league || "Лига",
+      team: season.team,
+      season: season.season,
+      league: season.league,
       games: Number(season.games || "0"),
       goals: toNumberOrUndefined(season.goals),
       assists: toNumberOrUndefined(season.assists),
       points: toNumberOrUndefined(season.points),
       conceded: toNumberOrUndefined(season.conceded),
       reliability: season.reliability ? Number(season.reliability.replace(",", ".")) : undefined,
-      regularPlace: toPlaceValue(season.regularPlace),
-      playoffPlace: toPlaceValue(season.playoffPlace)
+      regularPlace: season.regularPlace as PlaceValue,
+      playoffPlace: season.playoffPlace as PlaceValue
     })),
     frontPhoto: values.frontPhoto || "",
     backPhoto: values.backPhoto || ""
@@ -173,16 +173,16 @@ export function PlayerForm({ initialValue, onChange }: Props) {
       lastName: initialValue.lastName,
       team: initialValue.team,
       birthDate: initialValue.birthDate,
-      number: String(initialValue.number),
-      height: String(initialValue.height),
-      weight: String(initialValue.weight),
+      number: initialValue.number > 0 ? String(initialValue.number) : "",
+      height: initialValue.height > 0 ? String(initialValue.height) : "",
+      weight: initialValue.weight > 0 ? String(initialValue.weight) : "",
       hand: initialValue.hand,
       role: initialValue.role,
       seasons: initialValue.seasons.map((season) => ({
         team: season.team,
         season: season.season,
         league: season.league,
-        games: String(season.games),
+        games: season.games > 0 ? String(season.games) : "",
         goals: season.goals === undefined ? "" : String(season.goals),
         assists: season.assists === undefined ? "" : String(season.assists),
         points: season.points === undefined ? "" : String(season.points),
@@ -242,13 +242,13 @@ export function PlayerForm({ initialValue, onChange }: Props) {
   return (
     <>
       <Card>
-        <CardHeader><CardTitle className="font-bebas text-2xl tracking-wide">Основная информация</CardTitle></CardHeader>
+        <CardHeader><CardTitle className="font-bebas text-2xl tracking-wide text-slate-900">Основная информация</CardTitle></CardHeader>
         <CardContent className="space-y-5">
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <div>
                 <Label>Редкость</Label>
-                <select className="flex h-10 w-full rounded-md border border-[#d0a53b]/50 bg-[#0f1116] px-3 text-sm text-[#e6d39b]" {...register("rarity")}>
+                <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900" {...register("rarity")}>
                   <option value="">Выберите редкость</option>
                   <option value="Золото">Золото</option>
                   <option value="Серебро">Серебро</option>
@@ -265,7 +265,7 @@ export function PlayerForm({ initialValue, onChange }: Props) {
               <div><Label>Вес (кг)</Label><Input maxLength={3} inputMode="numeric" {...register("weight")} />{fieldError(errors.weight) ? <p className="mt-1 text-xs text-red-500">{errors.weight?.message}</p> : null}</div>
               <div>
                 <Label>Хват</Label>
-                <select className="flex h-10 w-full rounded-md border border-[#d0a53b]/50 bg-[#0f1116] px-3 text-sm text-[#e6d39b]" {...register("hand")}>
+                <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900" {...register("hand")}>
                   <option value="">Выберите хват</option>
                   <option value="Левый хват">Левый хват</option>
                   <option value="Правый хват">Правый хват</option>
@@ -274,7 +274,7 @@ export function PlayerForm({ initialValue, onChange }: Props) {
               </div>
               <div>
                 <Label>Амплуа</Label>
-                <select className="flex h-10 w-full rounded-md border border-[#d0a53b]/50 bg-[#0f1116] px-3 text-sm text-[#e6d39b]" {...register("role")}>
+                <select className="flex h-10 w-full rounded-md border border-slate-300 bg-white px-3 text-sm text-slate-900" {...register("role")}>
                   <option value="">Выберите амплуа</option>
                   <option value="Левый нападающий">Левый нападающий</option>
                   <option value="Центральный нападающий">Центральный нападающий</option>
@@ -288,17 +288,17 @@ export function PlayerForm({ initialValue, onChange }: Props) {
             </div>
 
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-              <div {...frontDrop.getRootProps()} className="rounded-md border border-dashed border-[#d0a53b]/40 bg-[#0f1116] p-4">
+              <div {...frontDrop.getRootProps()} className="rounded-md border border-dashed border-slate-300 bg-slate-50 p-4">
                 <input {...frontDrop.getInputProps()} />
-                <p className="text-sm font-semibold text-[#f0d07b]">Лицевое фото</p>
-                <p className="mt-1 text-xs text-zinc-400">Нажмите или перетащите фото сюда (PNG/JPG до 10 МБ).</p>
+                <p className="text-sm font-semibold text-slate-900">Лицевое фото</p>
+                <p className="mt-1 text-xs text-slate-500">Нажмите или перетащите фото сюда (PNG/JPG до 10 МБ).</p>
                 {frontPhoto ? <img src={frontPhoto} alt="Front preview" className="mt-3 h-20 w-20 rounded-md border border-white/20 object-cover" /> : null}
                 {fieldError(errors.frontPhoto) ? <p className="mt-1 text-xs text-red-500">{errors.frontPhoto?.message}</p> : null}
               </div>
-              <div {...backDrop.getRootProps()} className="rounded-md border border-dashed border-[#d0a53b]/40 bg-[#0f1116] p-4">
+              <div {...backDrop.getRootProps()} className="rounded-md border border-dashed border-slate-300 bg-slate-50 p-4">
                 <input {...backDrop.getInputProps()} />
-                <p className="text-sm font-semibold text-[#f0d07b]">Заднее фото</p>
-                <p className="mt-1 text-xs text-zinc-400">Нажмите или перетащите фото сюда (PNG/JPG до 10 МБ).</p>
+                <p className="text-sm font-semibold text-slate-900">Заднее фото</p>
+                <p className="mt-1 text-xs text-slate-500">Нажмите или перетащите фото сюда (PNG/JPG до 10 МБ).</p>
                 {backPhoto ? <img src={backPhoto} alt="Back preview" className="mt-3 h-20 w-20 rounded-md border border-white/20 object-cover" /> : null}
                 {fieldError(errors.backPhoto) ? <p className="mt-1 text-xs text-red-500">{errors.backPhoto?.message}</p> : null}
               </div>
@@ -306,7 +306,7 @@ export function PlayerForm({ initialValue, onChange }: Props) {
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="font-bebas text-2xl tracking-wide text-[#f0d07b]">Статистика по сезонам</h3>
+                <h3 className="font-bebas text-2xl tracking-wide text-slate-900">Статистика по сезонам</h3>
                 <Button type="button" variant="outline" onClick={() => append(emptySeason)}>
                   Добавить сезон
                 </Button>
@@ -320,7 +320,7 @@ export function PlayerForm({ initialValue, onChange }: Props) {
                   errors={errors as FieldErrors<FormValues>}
                   isGoalie={isGoalieRole(roleValue)}
                 />
-              )) : <div className="rounded-md border border-dashed border-[#d0a53b]/40 p-3 text-sm text-zinc-400">Добавьте хотя бы один сезон.</div>}
+              )) : <div className="rounded-md border border-dashed border-slate-300 p-3 text-sm text-slate-500">Добавьте хотя бы один сезон.</div>}
               <div className="flex justify-center">
                 <Button type="button" onClick={() => append(emptySeason)}>
                   Добавить ещё сезон
